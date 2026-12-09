@@ -5,7 +5,6 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from database.models import (
-    AccountModel,
     AuthorizationModel,
     AuthorizationStatus,
     FundingModel,
@@ -13,21 +12,10 @@ from database.models import (
 )
 from database.session import get_db
 from schemas.accounts import BalanceResponse, TransactionItem, TransactionsResponse
+from services.accounts import get_account_or_404, money
 
 router = APIRouter(prefix="/accounts")
 
-
-def money(value: Decimal | None) -> str:
-    if value is None:
-        value = Decimal("0")
-    return f"{value:.2f}"
-
-
-async def get_account_or_404(session: AsyncSession, account_id: str) -> AccountModel:
-    account = await session.get(AccountModel, account_id)
-    if account is None:
-        raise HTTPException(status_code=404, detail="Account not found")
-    return account
 
 
 @router.get("/{account_id}/balance", response_model=BalanceResponse)
