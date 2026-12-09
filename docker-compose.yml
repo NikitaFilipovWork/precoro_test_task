@@ -12,6 +12,13 @@ services:
       interval: 2s
       retries: 30
 
+  test_db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: payflow
+      POSTGRES_PASSWORD: payflow
+      POSTGRES_DB: payflow_test
+
   app:
     build: .
     ports:
